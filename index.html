@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas3</title>
+</head>
+<body>
+  <form name="formdaftar">
+    <table align="center" border="0" cellspacing="10" cellpadding="8" width="400">
+      <!-- Judul -->
+      <tr>
+        <td colspan="4" align="center">
+          <h2>Kalkulator </h2>
+        </td>
+      </tr>
+
+      <!-- Input Bilangan 1 -->
+      <tr>
+        <td colspan="4">
+          <input type="number" name="bil1" placeholder="Input Bilangan 1" style="width:100%; height:40px; border:1px solid black;">
+        </td>
+      </tr>
+
+      <!-- Input Bilangan 2 -->
+      <tr>
+        <td colspan="4">
+          <input type="number" name="bil2" placeholder="Input Bilangan 2" style="width:100%; height:40px; border:1px solid black;">
+        </td>
+      </tr>
+
+      <!-- Tombol Operator -->
+      <tr align="center">
+        <td><button type="button" onclick="tambah()" style="width:80px; height:50px; border:1px solid black;">+</button></td>
+        <td><button type="button" onclick="kurang()" style="width:80px; height:50px; border:1px solid black;">-</button></td>
+        <td><button type="button" onclick="kali()" style="width:80px; height:50px; border:1px solid black;">×</button></td>
+        <td><button type="button" onclick="bagi()" style="width:80px; height:50px; border:1px solid black;">/</button></td>
+      </tr>
+
+      <!-- Garis pemisah -->
+      <tr>
+        <td colspan="4"><hr></td>
+      </tr>
+
+      <!-- Output -->
+      <tr>
+        <td colspan="4">
+          <div id="output" style="width:97%; height:40px; border:1px solid black; padding:8px;">Output</div>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <script>
+    function tambah() {
+      let bilangan1 = document.formdaftar.bil1.value;
+      let bilangan2 = document.formdaftar.bil2.value;
+      let hasil = parseFloat(bilangan1) + parseFloat(bilangan2);
+      document.getElementById("output").innerHTML = hasil;
+    }
+
+    function kurang() {
+      let bilangan1 = document.formdaftar.bil1.value;
+      let bilangan2 = document.formdaftar.bil2.value;
+      let hasil = parseFloat(bilangan1) - parseFloat(bilangan2);
+      document.getElementById("output").innerHTML = hasil;
+    }
+
+    function kali() {
+      let bilangan1 = document.formdaftar.bil1.value;
+      let bilangan2 = document.formdaftar.bil2.value;
+      let hasil = parseFloat(bilangan1) * parseFloat(bilangan2);
+      document.getElementById("output").innerHTML = hasil;
+    }
+
+    function bagi() {
+      let bilangan1 = document.formdaftar.bil1.value;
+      let bilangan2 = document.formdaftar.bil2.value;
+      if (parseFloat(bilangan2) === 0) {
+        document.getElementById("output").innerHTML = "Tidak bisa dibagi 0!";
+      } else {
+        let hasil = parseFloat(bilangan1) / parseFloat(bilangan2);
+        document.getElementById("output").innerHTML = hasil;
+      }
+    }
+  </script>
+</body>
+</html>
